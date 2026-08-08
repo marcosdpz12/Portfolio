@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<meta name="description" content="Portfólio de Marcos Antonio Rocha — Auxiliar Administrativo e estudante de Engenharia de Software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div id="scrollProgress"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span> MARCOS.ROCHA</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">MENU</button>
+    <nav class="links" id="navLinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#formacao">Formação</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="sobre">
+    <div class="hero-grid">
+
+      <div class="badge-card">
+        <div class="avatar">MR</div>
+        <div>
+          <p class="badge-name">Marcos Antonio Rocha</p>
+          <p class="badge-role">Auxiliar Administrativo · Estudante de Engenharia de Software</p>
+        </div>
+        <div class="badge-meta">
+          <span class="chip">📍 Alexânia - GO / Nova Alexânia</span>
+          <span class="chip"><span class="status-dot pulse"></span> Disponível para novas oportunidades</span>
+        </div>
+        <p style="color:var(--text-muted); font-size:14px; margin:0;">
+          Atuo com rotinas de escritório, gestão de documentos e suporte operacional —
+          buscando otimizar processos enquanto avanço na formação em Engenharia de Software.
+        </p>
+        <div class="badge-actions">
+          <a class="btn primary" href="mailto:marcosdpz23@gmail.com">✉ Enviar e-mail</a>
+          <a class="btn" href="https://wa.me/5562992287208" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <button class="btn" id="copyPhoneBtn" type="button">📋 Copiar telefone</button>
+        </div>
+        <div class="clock-line">
+          <span>Horário local (GO): <strong id="clockNow">--:--</strong></span>
+          <span id="officeStatus">carregando status…</span>
+        </div>
+      </div>
+
+      <div class="terminal" id="terminal">
+        <div class="term-bar">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <div class="term-title">curriculo.sh — explorador automatizado</div>
+        </div>
+        <div class="term-body" id="termBody" role="log" aria-live="polite"></div>
+        <div class="term-chips">
+          <button class="term-chip" data-cmd="sobre">sobre</button>
+          <button class="term-chip" data-cmd="formacao">formacao</button>
+          <button class="term-chip" data-cmd="cursos">cursos</button>
+          <button class="term-chip" data-cmd="experiencia">experiencia</button>
+          <button class="term-chip" data-cmd="habilidades">habilidades</button>
+          <button class="term-chip" data-cmd="contato">contato</button>
+        </div>
+        <form class="term-form" id="termForm">
+          <span class="prompt-char">marcos@portfolio:~$</span>
+          <input id="termInput" type="text" autocomplete="off" placeholder="digite 'ajuda' e pressione enter" aria-label="Comando do terminal">
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OBJETIVO -->
+  <section id="objetivo">
+    <p class="eyebrow">Objetivo</p>
+    <p class="objective">
+      Atuar na <strong>Área Administrativa</strong> como Auxiliar ou Assistente, aplicando conhecimentos
+      em rotinas de escritório, gestão de documentos e suporte operacional, visando a otimização de
+      processos internos.
+    </p>
+  </section>
+
+  <!-- FORMAÇÃO -->
+  <section id="formacao">
+    <p class="eyebrow">Formação Acadêmica</p>
+    <h2 class="title">De sala de aula ao teclado</h2>
+    <div class="card-grid">
+      <div class="card">
+        <span class="tag">Cursando</span>
+        <h3>Ensino Superior em Engenharia de Software</h3>
+        <p>Formação em andamento, unindo raciocínio lógico ao histórico em operações e atendimento.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Concluído</span>
+        <h3>Ensino Médio Completo</h3>
+        <p>CEPMG — 13 de Maio.</p>
+      </div>
+    </div>
+
+    <p class="eyebrow" style="margin-top:44px;">Cursos e Qualificações</p>
+    <div class="card-grid">
+      <div class="card">
+        <span class="tag">Concluído</span>
+        <h3>Administração Estratégica</h3>
+        <p>Fundamentos de gestão aplicados à rotina administrativa.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Pacote Office</span>
+        <h3>Informática Avançada</h3>
+        <p>Word e Excel — planilhas, documentos e organização de dados.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA -->
+  <section id="experiencia">
+    <p class="eyebrow">Experiência Profissional</p>
+    <h2 class="title">Registro de atuação</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-role">Atendente de Operações</span>
+          <span class="tl-company">McDonald's</span>
+          <span class="tl-time">3 meses</span>
+        </div>
+        <p class="tl-desc">Suporte ao cliente, agilidade no fluxo de atendimento e controle de padrões operacionais.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-role">Assistente de Loja</span>
+          <span class="tl-company">Calvin Klein</span>
+          <span class="tl-time">Freelancer</span>
+        </div>
+        <p class="tl-desc">Organização de estoque, reposição estratégica de mercadorias e atendimento direto ao público.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-role">Assistente de Loja</span>
+          <span class="tl-company">Nike</span>
+          <span class="tl-time">Freelancer · 2 meses</span>
+        </div>
+        <p class="tl-desc">Suporte logístico interno, organização do PDV (Ponto de Venda) e atendimento consultivo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section id="habilidades">
+    <p class="eyebrow">Competências e Habilidades</p>
+    <h2 class="title">O que carrego para qualquer time</h2>
+    <div class="skills-grid">
+      <div class="skill-chip"><span class="skill-num">01</span><span class="skill-name">Domínio do Pacote Office</span></div>
+      <div class="skill-chip"><span class="skill-num">02</span><span class="skill-name">Excelência no Atendimento ao Cliente</span></div>
+      <div class="skill-chip"><span class="skill-num">03</span><span class="skill-name">Gestão de Tempo e Organização</span></div>
+      <div class="skill-chip"><span class="skill-num">04</span><span class="skill-name">Proatividade e Resolução de Problemas</span></div>
+      <div class="skill-chip"><span class="skill-num">05</span><span class="skill-name">Trabalho em Equipe</span></div>
+      <div class="skill-chip" style="border-bottom-style:dashed;"><span class="skill-num">06</span><span class="skill-name">Desenho e Ilustração <span style="color:var(--text-faint); font-family:var(--font-mono); font-size:10px;">· criativo</span></span></div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <p class="eyebrow">Contato</p>
+    <div class="contact-panel">
+      <div>
+        <h2>Vamos conversar?</h2>
+        <p>Aberto a oportunidades na área administrativa e disposto a crescer junto com o time.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn primary" href="mailto:marcosdpz23@gmail.com">✉ marcosdpz23@gmail.com</a>
+        <a class="btn" href="https://wa.me/5562992287208" target="_blank" rel="noopener">💬 (62) 99228-7208</a>
+        <button class="btn" id="copyEmailBtn" type="button">📋 Copiar e-mail</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Marcos Antonio Rocha · Alexânia - GO / Nova Alexânia · Portfólio construído a partir do currículo
+  <br>
+  <button class="admin-link" id="adminLink" type="button">Ver estatísticas locais de interação</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- Painel com as interações registradas neste navegador -->
+<div id="adminPanel">
+  <button class="admin-close" id="adminClose" type="button">Fechar</button>
+  <h3>Interações registradas neste navegador</h3>
+  <p class="admin-sub">Dados salvos localmente (localStorage) — não são enviados a nenhum servidor.</p>
+  <div class="admin-stats" id="adminStats"></div>
+  <div class="admin-actions">
+    <button class="btn" id="adminExport" type="button">⬇ Exportar .json</button>
+    <button class="btn" id="adminClear" type="button">🗑 Limpar dados</button>
+  </div>
+  <table class="admin-table">
+    <thead><tr><th>Quando</th><th>Tipo</th><th>Detalhe</th></tr></thead>
+    <tbody id="adminTableBody"></tbody>
+  </table>
+</div>
+
+<script src="interactions-db.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
